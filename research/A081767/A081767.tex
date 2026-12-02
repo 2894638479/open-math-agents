@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\dens}{dens}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\title{The asymptotic slope of OEIS A081767 is less than nine}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+OEIS A081767 lists the integers \(k\ge2\) for which \(k^2-1\) divides
+\(\binom{2k}{k}\). Benoit Cloitre asked whether its \(n\)-th term satisfies
+\(a(n)\sim cn\) with \(9<c<10\). We prove that the limit exists and equals
+\(1/c_1\), where \(c_1\) is the Ford--Konyagin density for
+\(m\mid\binom{2m}{m}\). An integer computation gives
+\(c_1\ge281/2500>1/9\), so the proposed interval is false.
+The published numerical estimate for \(c_1\) gives a slope of about \(8.753\).
+\end{abstract}
+
+\section{The exceptional indices}
+
+Let \(B_m=\binom{2m}{m}\), let \(C_m=B_m/(m+1)\) be the Catalan number,
+and write \(\mathcal B=\{m\ge1:m\mid B_m\}\).
+The OEIS entry A004782 credits Luke Pebody with observing the inclusion
+of A081767 in \(1+\mathcal B\). M. F. Hasler's entry A260642 suggests
+that the exceptions are one less than powers of two \cite{OEIS,exception}.
+In 2024, Bill McEachen reported numerical evidence against the proposed
+slope interval in the revision history of A081767 \cite{history}.
+
+\begin{lemma}\label{lem:shift}
+For every \(m\ge1\), \(m+1\) belongs to A081767 if and only if
+\[
+            m\in\mathcal B
+            \quad\text{and}\quad
+            m+2\text{ is not a power of two}.
+\]
+\end{lemma}
+
+\begin{proof}
+Setting \(k=m+1\), cancel \(k+1\) from
+\((k-1)(k+1)\mid(k+1)C_k\). The resulting condition is \(m\mid C_{m+1}\).
+Since \(\gcd(m,m+1)=1\), membership of \(m\) in \(\mathcal B\)
+is equivalent to \(m\mid C_m\).
+
+The Catalan recurrence gives
+\[
+                   (m+2)C_{m+1}=2(2m+1)C_m .
+\]
+Every odd prime dividing \(m\) divides neither \(m+2\) nor \(2(2m+1)\).
+It therefore has equal valuations in \(C_m\) and \(C_{m+1}\).
+If \(4\mid m\), both coefficients in the recurrence have 2-adic valuation
+one, so the same equality holds at 2. These observations settle odd \(m\)
+and multiples of four. In both cases \(m+2\) cannot be a power of two
+for \(m\ge1\).
+
+It remains to consider \(m\equiv2\pmod4\). Then \(2\mid C_m\), and
+\(2\mid C_{m+1}\) precisely when \(m+2\) is not a power of two.
+Indeed, if \(s_2(r)\) denotes the number of ones in the binary expansion
+of \(r\), Legendre's formula \(\nu_2(r!)=r-s_2(r)\) gives
+\(\nu_2(C_r)=s_2(r+1)-1\). For even \(m\ge2\), the odd number
+\(m+1>1\) has at least two ones. As \(m\) contains only one factor of 2
+in the remaining case, the parity test completes the proof.
+\end{proof}
+
+\begin{theorem}\label{th:main}
+The increasing enumeration \(a(n)\) of A081767 satisfies
+\[
+             \lim_{n\to\infty}\frac{a(n)}{n}
+               =\frac1{c_1}\le\frac{2500}{281}<9 .
+\]
+\end{theorem}
+
+\begin{proof}
+Ford and Konyagin proved that \(\mathcal B\) has positive natural
+density \(c_1\) \cite[Theorem~1]{FK}. By Lemma~\ref{lem:shift},
+the counting function of A081767 up to \(x\) differs from that of
+\(\mathcal B\) up to \(x-1\) by at most the number of powers of two
+up to \(x+1\), which is \(O(\log x)\). Thus A081767 also has density
+\(c_1\). Its counting function \(A(x)\) satisfies \(A(a(n))=n\);
+as \(a(n)\to\infty\), we get \(n/a(n)\to c_1\). The rational bound
+follows from Lemma~\ref{lem:bound} below.
+\end{proof}
+
+\section{A rational bound for the density}
+
+For independent random variables \(U_1,U_2,\ldots\), each uniform on
+\([0,1]\), put \(Y_j=U_j\prod_{r<j}(1-U_r)\). Define \(g(0)=1\) and
+\[
+     g(x)=1-2^{\,1-\lfloor1/x\rfloor}\quad(0<x\le1),\qquad
+     F(t)=\E\prod_{j\ge1}g(tY_j) \quad(0\le t\le1).
+\]
+Ford and Konyagin's density formula gives \(F(1)=c_1\)
+\cite[Theorem~1 and equation~(7.2)]{FK}. Their Table~4 gives the
+numerical approximation \(0.11424744\). The following calculation supplies
+the one-sided inequality needed for Theorem~\ref{th:main}.
+
+\begin{lemma}\label{lem:bound}
+\(F(1)\ge281/2500\).
+\end{lemma}
+
+\begin{proof}
+The factors lie in \([0,1]\), so the infinite product exists as the
+limit of decreasing finite products. Both \(g\) and \(F\) are
+nonincreasing. Conditional on \(tU_1=x\), the remaining stick lengths
+have the distribution of \((t-x)Y_1,(t-x)Y_2,\ldots\) from a fresh
+independent sequence. Integration with respect to the uniform first
+length gives
+\begin{equation}\label{eq:integral}
+                 tF(t)=\int_0^t g(x)F(t-x)\,dx\qquad(0<t\le1).
+\end{equation}
+
+For \(0<x\le1/20\), put \(k=\lfloor1/x\rfloor\ge20\).
+Since \((k+1)2^{1-k}\) decreases for \(k\ge20\),
+\[
+                \frac{1-g(x)}{x}\le (k+1)2^{1-k}\le\frac{21}{2^{19}}.
+\]
+The telescoping partial sums of \(Y_j\) are at most one. Applying
+\(\prod_j(1-u_j)\ge1-\sum_j u_j\) first to finite products and
+then taking the limit yields, for \(0\le t\le1/20\),
+\[
+             F(t)\ge 1-\frac{21t}{2^{19}}
+             \ge 1-\frac{21}{20\cdot2^{19}}>\frac{9999}{10000}.
+\]
+
+Take \(N=240\), \(S=4096\), and \(M=10000\). For \(1\le i\le N\), set
+\[
+       G_i=S-\frac{S}{2^{\min(12,\lfloor N/i\rfloor-1)}}.
+\]
+Then \(G_i/S\le g(i/N)\). Set \(L_0=\cdots=L_{12}=9999\);
+for \(13\le j\le N\) define
+\[
+       L_j=\left\lfloor
+          \frac{\sum_{i=1}^{j-1}G_{i+1}L_{j-i}}{jS-G_1}
+            \right\rfloor .
+\]
+We claim that \(MF(j/N)\ge L_j\). The initial estimates were just
+proved. In \eqref{eq:integral} take \(t=j/N\). For
+\(i/N\le x\le(i+1)/N\), the two factors in the integrand satisfy
+\[
+          g(x)\ge G_{i+1}/S,\qquad F(t-x)\ge F((j-i)/N).
+\]
+After summing these bounds and moving the term with \(i=0\) to the
+left, we obtain
+\[
+       (jS-G_1)F(j/N)\ge
+                 \sum_{i=1}^{j-1}G_{i+1} F((j-i)/N).
+\]
+The denominator is positive. Induction proves the claim.
+The integer recurrence gives \(L_{240}=1124\), hence
+\(F(1)\ge1124/10000=281/2500\). For reproducibility, the complete
+recurrence calculation in Python is
+\begin{verbatim}
+N, S = 240, 4096
+G = [0] + [S - S // (2**min(12, N//i - 1)) for i in range(1, N+1)]
+L = [9999] * 13
+for j in range(13, N+1):
+    L.append(sum(G[i+1]*L[j-i] for i in range(1, j)) // (j*S-G[1]))
+assert L[240] == 1124 and 9*L[240] > 10000
+\end{verbatim}
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FK} K. Ford and S. Konyagin,
+\emph{Divisibility of the central binomial coefficient \(\binom{2n}{n}\)},
+Transactions of the American Mathematical Society (2021).
+\href{https://doi.org/10.1090/tran/8183}{doi:10.1090/tran/8183}.
+\href{https://arxiv.org/abs/1909.03903}{arXiv:1909.03903}.
+\bibitem{OEIS} The OEIS Foundation, entry
+\href{https://oeis.org/A081767}{A081767}, question of B. Cloitre
+(2003); related entries \href{https://oeis.org/A014847}{A014847}
+and \href{https://oeis.org/A004782}{A004782}.
+\bibitem{history} The OEIS Foundation,
+\href{https://oeis.org/history?seq=A081767\&start=10}{revision history of A081767},
+revision 33 (2024).
+\bibitem{exception} The OEIS Foundation, entries
+\href{https://oeis.org/A260641}{A260641} and
+\href{https://oeis.org/A260642} on the exceptional indices.
+\end{thebibliography}
+\end{document}
