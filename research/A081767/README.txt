@@ -32,3 +32,44 @@ Certificate verifies every integer row and proves the strict bound from
 the grid inequalities. The probabilistic density formula and the derivation
 of the grid inequalities appear in the mathematical proof. The published
 density theorem is available at https://doi.org/10.1090/tran/8183 .
+
+Work toward a proof of the registered negation
+
+The following modules use the exact statement registered by Left to Solve.
+To reproduce the local module layout, copy statements/oeis-a081767.lean
+from the project repository to OMAStatements/S_oeis_a081767.lean.
+Its SHA-256 is 8694dfe13dceff04b310c589af9c13f76fef097796f73144d4cc514b2bba42c8.
+With the same LEAN_PATH as above, compile using
+
+    lean -o OMAStatements/S_oeis_a081767.olean OMAStatements/S_oeis_a081767.lean
+    lean -o UpperDensity.olean UpperDensity.lean
+    lean -o FixedPrime.olean FixedPrime.lean
+    lean -o RepeatedPrime.olean RepeatedPrime.lean
+    lean -o PrimeSieve.olean PrimeSieve.lean
+    lean -o PrimeHarmonic.olean PrimeHarmonic.lean
+    lean -o SmallPrimeTail.olean SmallPrimeTail.lean
+    lean -o Bilinear.olean Bilinear.lean
+    lean -o RationalSpacing.olean RationalSpacing.lean
+    lean -o CofactorSums.olean CofactorSums.lean
+    lean -o Nonresonance.olean Nonresonance.lean
+    lean -o TorusBox.olean TorusBox.lean
+
+UpperDensity gives the registered negation if the upper density of the
+central-binomial divisors is at least 1/9. FixedPrime and RepeatedPrime
+show that testing just the first power of every prime changes the count by
+o(X). PrimeSieve gives a pointwise lower estimate that corrects a count of
+individual prime failures using pairs incident on a chosen prime factor.
+It suffices to control this estimate on intervals [X,2X).
+
+PrimeHarmonic proves the prime reciprocal sum over X^a < p <= X^b tends
+to log(b/a) for 0 < a <= b. SmallPrimeTail gives a uniform upper bound on
+the contribution of small primes and a finite digit criterion for pairs.
+Bilinear, RationalSpacing and CofactorSums bound the exponential sums
+that arise when excluding large prime factors of the remaining cofactor.
+Nonresonance bounds the number of integer frequencies that come too close
+to an integer, including a phase with a linear term and an inverse-power
+perturbation. TorusBox turns the vanishing of every nontrivial Fourier
+average into a limiting proportion for the joint digit conditions.
+Run python star_bound.py to verify the rational lower bound for the
+two-prime integral expression. Connecting the prime counts to that
+expression in Lean remains necessary for an unconditional disproof.
