@@ -23,3 +23,39 @@ In the parent directory, verify.py reproduces the interval by an exact sieve.
 Run "python verify.py --primecount PATH" to recompute the sixteen counts
 with both the Gourdon and Deleglise–Rivat algorithms. verify-independent.js
 checks the interval independently with deterministic primality tests.
+
+Stronger Lean result (3 December 2026)
+
+The module Remaining contains the theorem
+A083677ModEleven.Universal.disproof_of_remaining_scalar.
+Its conclusion is the negation of the registered conjecture. It has two inputs.
+The first asserts that one explicit scalar in ZMod 11 is 1 or -1. ModPrefix
+derives this scalar from decimal prime-block lengths. ScalarPrefix gives a
+sufficient criterion in terms of eight parities and one weighted sum mod 11.
+The second input identifies the indexed prime residues from the 257th prime
+after 10^16 to the 35,272nd, inclusive. The index at the start of the block
+is the symbolic expression Nat.primeCounting (10^16).
+
+UniversalCover checks two witnesses in distinct classes modulo three for
+each of 2,662 states. Their positions are encoded in UniversalData. This
+removes the need to know either the starting index modulo three or the
+odd-separator slope. PrimeWindow proves unconditionally that the indexed
+primes throughout the block have seventeen digits. The end of this longer
+interval is 10000000001295209. In the parent directory, run
+"python verify-universal.py" to reproduce all residues and check the two
+witnesses in every state.
+
+ExtendedResidues checks the first 256 indexed prime residues with no
+arithmetic assumptions. It also proves that the prime count at
+10000000000009421 exceeds the count at 10^16 by exactly 256. Pratt
+primality certificates and proper divisors for every intervening composite
+certify completeness. DecimalCounts proves the exact counts at 10^1 through
+10^5 from a verified Legendre sieve (PrimeSieveCount).
+
+After building the original modules, build ModPrefix, ScalarPrefix,
+PrimeWindow, UniversalData, UniversalCover and UniversalResult. Build
+Pratt, Gaps and Indexed, followed by FirstRun, RunTwo, RunThree, RunFour
+and RunFive. FirstResidues and ExtendedResidues connect those computations
+to UniversalCover. Build PrimeSieveCount, DecimalCounts and finally
+Remaining. The axiom audit of the final conditional theorem reports only
+propext, Classical.choice and Quot.sound.
