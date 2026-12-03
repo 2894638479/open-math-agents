@@ -16,9 +16,9 @@ the sixteen counts, a lower bound on the prime count at 10000000000692419,
 and the residues of the next 18856 actual indexed primes. The decimal width
 condition for these primes follows inside Lean from the two endpoint bounds.
 
-The prime counts and the correspondence of the encoded residues with
+In that original proof, the prime counts and the correspondence of the encoded residues with
 the successive primes near 10^16 were checked using external exact computations.
-The Lean kernel has not verified those inputs from the definition of primality.
+The stronger result below discharges some of those inputs inside the Lean kernel.
 In the parent directory, verify.py reproduces the interval by an exact sieve.
 Run "python verify.py --primecount PATH" to recompute the sixteen counts
 with both the Gourdon and Deleglise–Rivat algorithms. verify-independent.js
@@ -31,8 +31,11 @@ A083677ModEleven.Universal.disproof_of_remaining_scalar.
 Its conclusion is the negation of the registered conjecture. It has two inputs.
 The first asserts that one explicit scalar in ZMod 11 is 1 or -1. ModPrefix
 derives this scalar from decimal prime-block lengths. ScalarPrefix gives a
-sufficient criterion in terms of eight parities and one weighted sum mod 11.
-The second input identifies the indexed prime residues from the 257th prime
+sufficient criterion in terms of block parities and one weighted sum mod 11.
+The first seven decimal counts are kernel-checked, so disproof_of_later_blocks
+requires only the parities at widths 9, 11, 13 and 15, plus one residue
+condition on the signed lengths of the five even-width blocks from 8 to 16.
+The second input identifies the indexed prime residues from the 513th prime
 after 10^16 to the 35,272nd, inclusive. The index at the start of the block
 is the symbolic expression Nat.primeCounting (10^16).
 
@@ -45,17 +48,22 @@ interval is 10000000001295209. In the parent directory, run
 "python verify-universal.py" to reproduce all residues and check the two
 witnesses in every state.
 
-ExtendedResidues checks the first 256 indexed prime residues with no
-arithmetic assumptions. It also proves that the prime count at
-10000000000009421 exceeds the count at 10^16 by exactly 256. Pratt
-primality certificates and proper divisors for every intervening composite
-certify completeness. DecimalCounts proves the exact counts at 10^1 through
-10^5 from a verified Legendre sieve (PrimeSieveCount).
+The checked interval/Snapshot512 module identifies the first 512 indexed
+prime residues and proves π(10000000000018969) = π(10^16) + 512. It uses
+primality certificates and verifies compositeness of the intervening integers.
+DecimalCounts proves the exact counts at 10^1 through 10^5 from a verified
+Legendre sieve. The modules in counts/ additionally prove π(10^6) = 78498
+and π(10^7) = 664579. In the alternative theorem disproof_of_remaining_moduli,
+only the nine decimal endpoints 10^8 through 10^16 still require residues
+modulo 22. Meissel.count_eq in counts/Meissel.lean proves the quotient-sum
+formula for a cubic-root cutoff, which provides another route to those counts.
+LastBoundary proves that, given the tabulated residues through width 15,
+the final slope is acceptable exactly when π(10^16) mod 11 equals 8 or 9.
+It identifies the same test with a Meissel expression at cutoff 215443.
+The quotient arguments in that sum are at most 46415773936.
 
-After building the original modules, build ModPrefix, ScalarPrefix,
-PrimeWindow, UniversalData, UniversalCover and UniversalResult. Build
-Pratt, Gaps and Indexed, followed by FirstRun, RunTwo, RunThree, RunFour
-and RunFive. FirstResidues and ExtendedResidues connect those computations
-to UniversalCover. Build PrimeSieveCount, DecimalCounts and finally
-Remaining. The axiom audit of the final conditional theorem reports only
-propext, Classical.choice and Quot.sound.
+To rebuild the conditional root and the cuberoot formula, run from A083677/
+    python check-formal.py --project PATH_TO_OPEN_MATH_AGENTS --lean PATH_TO_LEAN Remaining LastBoundary
+The checkout must have its pinned Mathlib cache installed. The script uses
+a temporary build directory and orders the modules by their actual imports.
+The axiom audit reports only propext, Classical.choice and Quot.sound.
