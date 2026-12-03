@@ -1,0 +1,365 @@
+import Runs
+
+namespace A083677Sieve.PrimeChunk0132
+
+set_option maxRecDepth 2048
+
+private theorem p0 : Nat.Prime 2 := by norm_num
+private theorem p1 : Nat.Prime 3 := by norm_num
+private theorem p2 : Nat.Prime 5 := by norm_num
+private theorem p3 : Nat.Prime 19 := by norm_num
+private theorem p4 : Nat.Prime 4421 := by norm_num
+private theorem p5 : Nat.Prime 6037 := by norm_num
+private theorem p6 : Nat.Prime 7 := by norm_num
+private theorem p7 : Nat.Prime 313 := by norm_num
+private theorem p8 : Nat.Prime 21911 :=
+  compact_node 13 [2, 5, 7, 313] (by simp [p0,p2,p6,p7])
+private theorem p9 : Nat.Prime 5847953216471 :=
+  compact_node 7 [2, 5, 4421, 6037, 21911] (by simp [p0,p2,p4,p5,p8])
+private theorem p10 : Nat.Prime 10000000000165411 :=
+  compact_node 2 [2, 3, 3, 5, 19, 5847953216471] (by simp [p0,p1,p2,p3,p9])
+private theorem p11 : Nat.Prime 1597 := by norm_num
+private theorem p12 : Nat.Prime 11059 := by norm_num
+private theorem p13 : Nat.Prime 17 := by norm_num
+private theorem p14 : Nat.Prime 13 := by norm_num
+private theorem p15 : Nat.Prime 61 := by norm_num
+private theorem p16 : Nat.Prime 55511 :=
+  compact_node 11 [2, 5, 7, 13, 61] (by simp [p0,p2,p6,p14,p15])
+private theorem p17 : Nat.Prime 141553051 :=
+  compact_node 12 [2, 3, 5, 5, 17, 55511] (by simp [p0,p1,p2,p13,p16])
+private theorem p18 : Nat.Prime 10000000000165493 :=
+  compact_node 2 [2, 2, 1597, 11059, 141553051] (by simp [p0,p11,p12,p17])
+private theorem p19 : Nat.Prime 1277 := by norm_num
+private theorem p20 : Nat.Prime 1039 := by norm_num
+private theorem p21 : Nat.Prime 1913 := by norm_num
+private theorem p22 : Nat.Prime 27190463761 :=
+  compact_node 13 [2, 2, 2, 2, 3, 3, 5, 19, 1039, 1913] (by simp [p0,p1,p2,p3,p20,p21])
+private theorem p23 : Nat.Prime 10000000000165537 :=
+  compact_node 5 [2, 2, 2, 2, 2, 3, 3, 1277, 27190463761] (by simp [p0,p1,p19,p22])
+private theorem p24 : Nat.Prime 23 := by norm_num
+private theorem p25 : Nat.Prime 47 := by norm_num
+private theorem p26 : Nat.Prime 59 := by norm_num
+private theorem p27 : Nat.Prime 12601 := by norm_num
+private theorem p28 : Nat.Prime 953 := by norm_num
+private theorem p29 : Nat.Prime 30497 :=
+  compact_node 3 [2, 2, 2, 2, 2, 953] (by simp [p0,p28])
+private theorem p30 : Nat.Prime 2131287297563 :=
+  compact_node 2 [2, 47, 59, 12601, 30497] (by simp [p0,p25,p26,p27,p29])
+private theorem p31 : Nat.Prime 10000000000165597 :=
+  compact_node 2 [2, 2, 3, 17, 23, 2131287297563] (by simp [p0,p1,p13,p24,p30])
+private theorem p32 : Nat.Prime 1801 := by norm_num
+private theorem p33 : Nat.Prime 13147 := by norm_num
+private theorem p34 : Nat.Prime 853 := by norm_num
+private theorem p35 : Nat.Prime 2063 := by norm_num
+private theorem p36 : Nat.Prime 3519479 :=
+  compact_node 13 [2, 853, 2063] (by simp [p0,p34,p35])
+private theorem p37 : Nat.Prime 92541180827 :=
+  compact_node 2 [2, 13147, 3519479] (by simp [p0,p33,p36])
+private theorem p38 : Nat.Prime 10000000000165621 :=
+  compact_node 2 [2, 2, 3, 5, 1801, 92541180827] (by simp [p0,p1,p2,p32,p37])
+private theorem p39 : Nat.Prime 11 := by norm_num
+private theorem p40 : Nat.Prime 3691 := by norm_num
+private theorem p41 : Nat.Prime 221461 :=
+  compact_node 2 [2, 2, 3, 5, 3691] (by simp [p0,p1,p2,p40])
+private theorem p42 : Nat.Prime 227 := by norm_num
+private theorem p43 : Nat.Prime 354121 :=
+  compact_node 14 [2, 2, 2, 3, 5, 13, 227] (by simp [p0,p1,p2,p14,p42])
+private theorem p44 : Nat.Prime 114026963 :=
+  compact_node 2 [2, 7, 23, 354121] (by simp [p0,p6,p24,p43])
+private theorem p45 : Nat.Prime 50505050505887 :=
+  compact_node 5 [2, 221461, 114026963] (by simp [p0,p41,p44])
+private theorem p46 : Nat.Prime 10000000000165627 :=
+  compact_node 3 [2, 3, 3, 11, 50505050505887] (by simp [p0,p1,p39,p45])
+private theorem p47 : Nat.Prime 181 := by norm_num
+private theorem p48 : Nat.Prime 283 := by norm_num
+private theorem p49 : Nat.Prime 8467 := by norm_num
+private theorem p50 : Nat.Prime 304813 :=
+  compact_node 2 [2, 2, 3, 3, 8467] (by simp [p0,p1,p49])
+private theorem p51 : Nat.Prime 11437 := by norm_num
+private theorem p52 : Nat.Prime 320237 :=
+  compact_node 3 [2, 2, 7, 11437] (by simp [p0,p6,p51])
+private theorem p53 : Nat.Prime 10000000000165727 :=
+  compact_node 5 [2, 181, 283, 304813, 320237] (by simp [p0,p47,p48,p50,p52])
+private theorem p54 : Nat.Prime 89 := by norm_num
+private theorem p55 : Nat.Prime 101 := by norm_num
+private theorem p56 : Nat.Prime 127 := by norm_num
+private theorem p57 : Nat.Prime 307 := by norm_num
+private theorem p58 : Nat.Prime 1723 := by norm_num
+private theorem p59 : Nat.Prime 475549 :=
+  compact_node 2 [2, 2, 3, 23, 1723] (by simp [p0,p1,p24,p58])
+private theorem p60 : Nat.Prime 10000000000165741 :=
+  compact_node 7 [2, 2, 3, 5, 89, 101, 127, 307, 475549] (by simp [p0,p1,p2,p54,p55,p56,p57,p59])
+private theorem p61 : Nat.Prime 41 := by norm_num
+private theorem p62 : Nat.Prime 109 := by norm_num
+private theorem p63 : Nat.Prime 491591 :=
+  compact_node 7 [2, 5, 11, 41, 109] (by simp [p0,p2,p39,p61,p62])
+private theorem p64 : Nat.Prime 83 := by norm_num
+private theorem p65 : Nat.Prime 17729 := by norm_num
+private theorem p66 : Nat.Prime 23544113 :=
+  compact_node 3 [2, 2, 2, 2, 83, 17729] (by simp [p0,p64,p65])
+private theorem p67 : Nat.Prime 565058713 :=
+  compact_node 5 [2, 2, 2, 3, 23544113] (by simp [p0,p1,p66])
+private theorem p68 : Nat.Prime 10000000000165789 :=
+  compact_node 2 [2, 2, 3, 3, 491591, 565058713] (by simp [p0,p1,p63,p67])
+private theorem p69 : Nat.Prime 1013 := by norm_num
+private theorem p70 : Nat.Prime 29 := by norm_num
+private theorem p71 : Nat.Prime 311 := by norm_num
+private theorem p72 : Nat.Prime 1063 := by norm_num
+private theorem p73 : Nat.Prime 3623960467 :=
+  compact_node 2 [2, 3, 3, 3, 7, 29, 311, 1063] (by simp [p0,p1,p6,p70,p71,p72])
+private theorem p74 : Nat.Prime 22026431718427 :=
+  compact_node 2 [2, 3, 1013, 3623960467] (by simp [p0,p1,p69,p73])
+private theorem p75 : Nat.Prime 10000000000165859 :=
+  compact_node 2 [2, 227, 22026431718427] (by simp [p0,p42,p74])
+private theorem p76 : Nat.Prime 67 := by norm_num
+private theorem p77 : Nat.Prime 75277 :=
+  compact_node 2 [2, 2, 3, 3, 3, 17, 41] (by simp [p0,p1,p13,p61])
+private theorem p78 : Nat.Prime 37 := by norm_num
+private theorem p79 : Nat.Prime 2791 := by norm_num
+private theorem p80 : Nat.Prime 4130681 :=
+  compact_node 3 [2, 2, 2, 5, 37, 2791] (by simp [p0,p2,p78,p79])
+private theorem p81 : Nat.Prime 10000000000165921 :=
+  compact_node 13 [2, 2, 2, 2, 2, 3, 5, 67, 75277, 4130681] (by simp [p0,p1,p2,p76,p77,p80])
+private theorem p82 : Nat.Prime 8849 := by norm_num
+private theorem p83 : Nat.Prime 53 := by norm_num
+private theorem p84 : Nat.Prime 197 := by norm_num
+private theorem p85 : Nat.Prime 859 := by norm_num
+private theorem p86 : Nat.Prime 2242204751 :=
+  compact_node 13 [2, 5, 5, 5, 53, 197, 859] (by simp [p0,p2,p83,p84,p85])
+private theorem p87 : Nat.Prime 238095238099189 :=
+  compact_node 2 [2, 2, 3, 8849, 2242204751] (by simp [p0,p1,p82,p86])
+private theorem p88 : Nat.Prime 10000000000165939 :=
+  compact_node 2 [2, 3, 7, 238095238099189] (by simp [p0,p1,p6,p87])
+private theorem p89 : Nat.Prime 43 := by norm_num
+private theorem p90 : Nat.Prime 1997 := by norm_num
+private theorem p91 : Nat.Prime 311533 :=
+  compact_node 23 [2, 2, 3, 13, 1997] (by simp [p0,p1,p14,p90])
+private theorem p92 : Nat.Prime 199381121 :=
+  compact_node 3 [2, 2, 2, 2, 2, 2, 2, 5, 311533] (by simp [p0,p2,p91])
+private theorem p93 : Nat.Prime 53832902671 :=
+  compact_node 6 [2, 3, 3, 3, 5, 199381121] (by simp [p0,p1,p2,p92])
+private theorem p94 : Nat.Prime 9689922480781 :=
+  compact_node 6 [2, 2, 3, 3, 5, 53832902671] (by simp [p0,p1,p2,p93])
+private theorem p95 : Nat.Prime 10000000000165993 :=
+  compact_node 15 [2, 2, 2, 3, 43, 9689922480781] (by simp [p0,p1,p89,p94])
+private theorem p96 : Nat.Prime 887 := by norm_num
+private theorem p97 : Nat.Prime 431 := by norm_num
+private theorem p98 : Nat.Prime 28447 :=
+  compact_node 3 [2, 3, 11, 431] (by simp [p0,p1,p39,p97])
+private theorem p99 : Nat.Prime 337 := by norm_num
+private theorem p100 : Nat.Prime 161761 :=
+  compact_node 11 [2, 2, 2, 2, 2, 3, 5, 337] (by simp [p0,p1,p2,p99])
+private theorem p101 : Nat.Prime 10000000000166051 :=
+  compact_node 6 [2, 5, 5, 7, 7, 887, 28447, 161761] (by simp [p0,p2,p6,p96,p98,p100])
+private theorem p102 : Nat.Prime 701 := by norm_num
+private theorem p103 : Nat.Prime 797 := by norm_num
+private theorem p104 : Nat.Prime 2234789 :=
+  compact_node 2 [2, 2, 701, 797] (by simp [p0,p102,p103])
+private theorem p105 : Nat.Prime 31 := by norm_num
+private theorem p106 : Nat.Prime 1718393 :=
+  compact_node 3 [2, 2, 2, 13, 13, 31, 41] (by simp [p0,p14,p105,p61])
+private theorem p107 : Nat.Prime 2237347687 :=
+  compact_node 3 [2, 3, 7, 31, 1718393] (by simp [p0,p1,p6,p105,p106])
+private theorem p108 : Nat.Prime 10000000000166087 :=
+  compact_node 5 [2, 2234789, 2237347687] (by simp [p0,p104,p107])
+private theorem p109 : Nat.Prime 4079 := by norm_num
+private theorem p110 : Nat.Prime 32633 :=
+  compact_node 3 [2, 2, 2, 4079] (by simp [p0,p109])
+private theorem p111 : Nat.Prime 709 := by norm_num
+private theorem p112 : Nat.Prime 3083 := by norm_num
+private theorem p113 : Nat.Prime 56832023 :=
+  compact_node 10 [2, 13, 709, 3083] (by simp [p0,p14,p111,p112])
+private theorem p114 : Nat.Prime 10000000000166129 :=
+  compact_node 3 [2, 2, 2, 2, 337, 32633, 56832023] (by simp [p0,p99,p110,p113])
+private theorem p115 : Nat.Prime 199 := by norm_num
+private theorem p116 : Nat.Prime 6359 := by norm_num
+private theorem p117 : Nat.Prime 73170217 :=
+  compact_node 10 [2, 2, 2, 3, 3, 3, 3, 3, 7, 19, 283] (by simp [p0,p1,p6,p3,p48])
+private theorem p118 : Nat.Prime 3951191719 :=
+  compact_node 3 [2, 3, 3, 3, 73170217] (by simp [p0,p1,p117])
+private theorem p119 : Nat.Prime 10000000000166159 :=
+  compact_node 7 [2, 199, 6359, 3951191719] (by simp [p0,p115,p116,p118])
+private theorem p120 : Nat.Prime 5927 := by norm_num
+private theorem p121 : Nat.Prime 97638553 :=
+  compact_node 7 [2, 2, 2, 3, 3, 11, 43, 47, 61] (by simp [p0,p1,p39,p89,p25,p15])
+private theorem p122 : Nat.Prime 7029975817 :=
+  compact_node 5 [2, 2, 2, 3, 3, 97638553] (by simp [p0,p1,p121])
+private theorem p123 : Nat.Prime 10000000000166161 :=
+  compact_node 7 [2, 2, 2, 2, 3, 5, 5927, 7029975817] (by simp [p0,p1,p2,p120,p122])
+private theorem p124 : Nat.Prime 1721 := by norm_num
+private theorem p125 : Nat.Prime 1279 := by norm_num
+private theorem p126 : Nat.Prime 38371 :=
+  compact_node 10 [2, 3, 5, 1279] (by simp [p0,p1,p2,p125])
+private theorem p127 : Nat.Prime 22861 :=
+  compact_node 2 [2, 2, 3, 3, 5, 127] (by simp [p0,p1,p2,p56])
+private theorem p128 : Nat.Prime 1051607 :=
+  compact_node 5 [2, 23, 22861] (by simp [p0,p24,p127])
+private theorem p129 : Nat.Prime 8412857 :=
+  compact_node 3 [2, 2, 2, 1051607] (by simp [p0,p128])
+private theorem p130 : Nat.Prime 10000000000166167 :=
+  compact_node 3 [2, 3, 3, 1721, 38371, 8412857] (by simp [p0,p1,p124,p126,p129])
+private theorem p131 : Nat.Prime 2347 := by norm_num
+private theorem p132 : Nat.Prime 1619 := by norm_num
+private theorem p133 : Nat.Prime 32381 :=
+  compact_node 2 [2, 2, 5, 1619] (by simp [p0,p2,p132])
+private theorem p134 : Nat.Prime 64763 :=
+  compact_node 2 [2, 32381] (by simp [p0,p133])
+private theorem p135 : Nat.Prime 6605827 :=
+  compact_node 3 [2, 3, 17, 64763] (by simp [p0,p1,p13,p134])
+private theorem p136 : Nat.Prime 62015503877 :=
+  compact_node 2 [2, 2, 2347, 6605827] (by simp [p0,p131,p135])
+private theorem p137 : Nat.Prime 10000000000166251 :=
+  compact_node 2 [2, 3, 5, 5, 5, 5, 43, 62015503877] (by simp [p0,p1,p2,p89,p136])
+private theorem p138 : Nat.Prime 11777 := by norm_num
+private theorem p139 : Nat.Prime 235541 :=
+  compact_node 2 [2, 2, 5, 11777] (by simp [p0,p2,p138])
+private theorem p140 : Nat.Prime 2377 := by norm_num
+private theorem p141 : Nat.Prime 80819 :=
+  compact_node 2 [2, 17, 2377] (by simp [p0,p13,p140])
+private theorem p142 : Nat.Prime 161639 :=
+  compact_node 7 [2, 80819] (by simp [p0,p141])
+private theorem p143 : Nat.Prime 98276513 :=
+  compact_node 3 [2, 2, 2, 2, 2, 19, 161639] (by simp [p0,p3,p142])
+private theorem p144 : Nat.Prime 10000000000166257 :=
+  compact_node 10 [2, 2, 2, 2, 3, 3, 3, 235541, 98276513] (by simp [p0,p1,p139,p143])
+private theorem p145 : Nat.Prime 71 := by norm_num
+private theorem p146 : Nat.Prime 2011 := by norm_num
+private theorem p147 : Nat.Prime 359 := by norm_num
+private theorem p148 : Nat.Prime 26290289 :=
+  compact_node 3 [2, 2, 2, 2, 23, 199, 359] (by simp [p0,p24,p115,p147])
+private theorem p149 : Nat.Prime 35018664949 :=
+  compact_node 2 [2, 2, 3, 3, 37, 26290289] (by simp [p0,p1,p78,p148])
+private theorem p150 : Nat.Prime 10000000000166339 :=
+  compact_node 2 [2, 71, 2011, 35018664949] (by simp [p0,p145,p146,p149])
+private theorem p151 : Nat.Prime 347 := by norm_num
+private theorem p152 : Nat.Prime 8093 := by norm_num
+private theorem p153 : Nat.Prime 8719 := by norm_num
+private theorem p154 : Nat.Prime 6521813 :=
+  compact_node 2 [2, 2, 11, 17, 8719] (by simp [p0,p39,p13,p153])
+private theorem p155 : Nat.Prime 10000000000166359 :=
+  compact_node 3 [2, 3, 7, 13, 347, 8093, 6521813] (by simp [p0,p1,p6,p14,p151,p152,p154])
+private theorem p156 : Nat.Prime 443 := by norm_num
+private theorem p157 : Nat.Prime 1142941 :=
+  compact_node 10 [2, 2, 3, 5, 43, 443] (by simp [p0,p1,p2,p89,p156])
+private theorem p158 : Nat.Prime 7621951219639 :=
+  compact_node 6 [2, 3, 7, 83, 1913, 1142941] (by simp [p0,p1,p6,p64,p21,p157])
+private theorem p159 : Nat.Prime 10000000000166369 :=
+  compact_node 3 [2, 2, 2, 2, 2, 41, 7621951219639] (by simp [p0,p61,p158])
+private theorem p160 : Nat.Prime 601 := by norm_num
+private theorem p161 : Nat.Prime 103 := by norm_num
+private theorem p162 : Nat.Prime 242257 :=
+  compact_node 5 [2, 2, 2, 2, 3, 7, 7, 103] (by simp [p0,p1,p6,p161])
+private theorem p163 : Nat.Prime 271 := by norm_num
+private theorem p164 : Nat.Prime 95393 :=
+  compact_node 3 [2, 2, 2, 2, 2, 11, 271] (by simp [p0,p39,p163])
+private theorem p165 : Nat.Prime 2289433 :=
+  compact_node 7 [2, 2, 2, 3, 95393] (by simp [p0,p1,p164])
+private theorem p166 : Nat.Prime 10000000000166431 :=
+  compact_node 13 [2, 3, 5, 601, 242257, 2289433] (by simp [p0,p1,p2,p160,p162,p165])
+private theorem p167 : Nat.Prime 463 := by norm_num
+private theorem p168 : Nat.Prime 115751 :=
+  compact_node 11 [2, 5, 5, 5, 463] (by simp [p0,p2,p167])
+private theorem p169 : Nat.Prime 231503 :=
+  compact_node 5 [2, 115751] (by simp [p0,p168])
+private theorem p170 : Nat.Prime 439 := by norm_num
+private theorem p171 : Nat.Prime 1511 := by norm_num
+private theorem p172 : Nat.Prime 1963453841 :=
+  compact_node 3 [2, 2, 2, 2, 5, 37, 439, 1511] (by simp [p0,p2,p78,p170,p171])
+private theorem p173 : Nat.Prime 10000000000166507 :=
+  compact_node 5 [2, 11, 231503, 1963453841] (by simp [p0,p39,p169,p172])
+private theorem p174 : Nat.Prime 73 := by norm_num
+private theorem p175 : Nat.Prime 3361177 :=
+  compact_node 5 [2, 2, 2, 3, 3, 3, 3, 3, 7, 13, 19] (by simp [p0,p1,p6,p14,p3])
+private theorem p176 : Nat.Prime 3388066417 :=
+  compact_node 5 [2, 2, 2, 2, 3, 3, 7, 3361177] (by simp [p0,p1,p6,p175])
+private theorem p177 : Nat.Prime 10000000000166513 :=
+  compact_node 3 [2, 2, 2, 2, 7, 19, 19, 73, 3388066417] (by simp [p0,p6,p3,p174,p176])
+private theorem p178 : Nat.Prime 3307 := by norm_num
+private theorem p179 : Nat.Prime 648173 :=
+  compact_node 2 [2, 2, 7, 7, 3307] (by simp [p0,p6,p178])
+private theorem p180 : Nat.Prime 157 := by norm_num
+private theorem p181 : Nat.Prime 2246357 :=
+  compact_node 2 [2, 2, 7, 7, 73, 157] (by simp [p0,p6,p174,p180])
+private theorem p182 : Nat.Prime 10000000000166549 :=
+  compact_node 2 [2, 2, 17, 101, 648173, 2246357] (by simp [p0,p13,p55,p179,p181])
+private theorem p183 : Nat.Prime 2879 := by norm_num
+private theorem p184 : Nat.Prime 18329 := by norm_num
+private theorem p185 : Nat.Prime 389 := by norm_num
+private theorem p186 : Nat.Prime 79357 :=
+  compact_node 7 [2, 2, 3, 17, 389] (by simp [p0,p1,p13,p185])
+private theorem p187 : Nat.Prime 10000000000166557 :=
+  compact_node 2 [2, 2, 3, 199, 2879, 18329, 79357] (by simp [p0,p1,p115,p183,p184,p186])
+private theorem p188 : Nat.Prime 139 := by norm_num
+private theorem p189 : Nat.Prime 1184461 :=
+  compact_node 7 [2, 2, 3, 5, 19, 1039] (by simp [p0,p1,p2,p3,p20])
+private theorem p190 : Nat.Prime 18484698367 :=
+  compact_node 3 [2, 3, 3, 3, 17, 17, 1184461] (by simp [p0,p1,p13,p189])
+private theorem p191 : Nat.Prime 10000000000166597 :=
+  compact_node 2 [2, 2, 7, 139, 139, 18484698367] (by simp [p0,p6,p188,p190])
+private theorem p192 : Nat.Prime 9311 := by norm_num
+private theorem p193 : Nat.Prime 149 := by norm_num
+private theorem p194 : Nat.Prime 179 := by norm_num
+private theorem p195 : Nat.Prime 1459 := by norm_num
+private theorem p196 : Nat.Prime 53699924821 :=
+  compact_node 6 [2, 2, 3, 5, 23, 149, 179, 1459] (by simp [p0,p1,p2,p24,p193,p194,p195])
+private theorem p197 : Nat.Prime 10000000000166621 :=
+  compact_node 2 [2, 2, 5, 9311, 53699924821] (by simp [p0,p2,p192,p196])
+private theorem p198 : Nat.Prime 167 := by norm_num
+private theorem p199 : Nat.Prime 501001 :=
+  compact_node 11 [2, 2, 2, 3, 5, 5, 5, 167] (by simp [p0,p1,p2,p198])
+private theorem p200 : Nat.Prime 78957757601 :=
+  compact_node 3 [2, 2, 2, 2, 2, 5, 5, 197, 501001] (by simp [p0,p2,p84,p199])
+private theorem p201 : Nat.Prime 10000000000166651 :=
+  compact_node 2 [2, 5, 5, 17, 149, 78957757601] (by simp [p0,p2,p13,p193,p200])
+
+def offsets : List ℕ := [30, 112, 156, 216, 240, 246, 346, 360, 408, 478, 540, 558, 612, 670, 706, 748, 778, 780, 786, 870, 876, 958, 978, 988, 1050, 1126, 1132, 1168, 1176, 1216, 1240, 1270]
+private def extra : List ℕ := []
+private def test := compactGap 10000000000165381 offsets extra
+private theorem s1 : Span test 1 65 := checkedSpan test 1 64
+private theorem s65 : Span test 65 129 := checkedSpan test 65 64
+private theorem s129 : Span test 129 193 := checkedSpan test 129 64
+private theorem s193 : Span test 193 257 := checkedSpan test 193 64
+private theorem s257 : Span test 257 321 := checkedSpan test 257 64
+private theorem s321 : Span test 321 385 := checkedSpan test 321 64
+private theorem s385 : Span test 385 449 := checkedSpan test 385 64
+private theorem s449 : Span test 449 513 := checkedSpan test 449 64
+private theorem s513 : Span test 513 577 := checkedSpan test 513 64
+private theorem s577 : Span test 577 641 := checkedSpan test 577 64
+private theorem s641 : Span test 641 705 := checkedSpan test 641 64
+private theorem s705 : Span test 705 769 := checkedSpan test 705 64
+private theorem s769 : Span test 769 833 := checkedSpan test 769 64
+private theorem s833 : Span test 833 897 := checkedSpan test 833 64
+private theorem s897 : Span test 897 961 := checkedSpan test 897 64
+private theorem s961 : Span test 961 1025 := checkedSpan test 961 64
+private theorem s1025 : Span test 1025 1089 := checkedSpan test 1025 64
+private theorem s1089 : Span test 1089 1153 := checkedSpan test 1089 64
+private theorem s1153 : Span test 1153 1217 := checkedSpan test 1153 64
+private theorem s1217 : Span test 1217 1271 := checkedSpan test 1217 54
+private theorem checked : Span test 1 1271 := (((((s1.join s65).join (s129.join s193)).join ((s257.join s321).join (s385.join s449))).join (((s513.join s577).join (s641.join s705)).join ((s769.join s833).join (s897.join s961)))).join ((s1025.join s1089).join (s1153.join s1217)))
+private theorem primes : ∀ x ∈ offsets, Nat.Prime (10000000000165381+x) := by
+  simp only [offsets, List.forall_mem_cons, Nat.reduceAdd,
+    p10,p18,p23,p31,p38,p46,p53,p60,p68,p75,p81,p88,p95,p101,p108,p114,p119,p123,p130,p137,p144,p150,p155,p159,p166,p173,p177,p182,p187,p191,p197,p201, true_and]
+  simp
+
+theorem prime_iff_mem_offsets (i : ℕ) (hl : 1 ≤ i) (hu : i ≤ 1270) :
+    Nat.Prime (10000000000165381+i) ↔ i ∈ offsets :=
+  compactGap_sound (by omega) (by omega) primes (checked i hl (by omega))
+
+def offset (j : Fin 32) : ℕ := offsets.get ⟨j, j.isLt⟩
+theorem nth_prime (j : Fin 32) :
+    Nat.nth Nat.Prime (Nat.primeCounting 10000000000165381 + (j:ℕ)) = 10000000000165381 + offset j := by
+  have h : ∀ t : Fin 32, 1 ≤ offset t ∧ offset t ≤ 1270 ∧ offset t ∈ offsets ∧
+      (offsets.toFinset.filter (fun i => i < offset t)).card = (t : ℕ) := by decide +kernel
+  obtain ⟨hl,hu,hm,hr⟩ := h j
+  rw [← hr]
+  exact nth_of_offset offsets (by decide) prime_iff_mem_offsets hl hu hm
+
+theorem run : RunProof 10000000000165381 10000000000166651 4480 32 := by
+  have h := count_before_offset (b := 10000000000165381) (u := 1270) (o := 1271)
+    offsets (by decide) prime_iff_mem_offsets (by decide) (by decide)
+  have hc : (offsets.toFinset.filter (fun i => i < 1271)).card = 32 := by decide +kernel
+  rw [hc] at h
+  exact localRun offset h nth_prime (by decide +kernel)
+
+#print axioms run
+end A083677Sieve.PrimeChunk0132

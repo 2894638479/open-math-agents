@@ -2,11 +2,11 @@ OEIS A083677 — scope of the Lean proof
 
 Checkpoint (3 December 2026)
 
-The module Checkpoint concludes the negation of the conjecture registered by
-Left to Solve under explicit arithmetic hypotheses. Its local hypothesis
-starts at the 2,049th prime after 10^16 and ends at the 35,272nd. Snapshot2048
-certifies all earlier residues and the exact endpoint formula
-π(10000000000075721)=π(10^16)+2048. The congruences of all 35,272 primes have
+The modules Checkpoint and Extension8192 conclude the negation of the conjecture
+registered by Left to Solve under explicit arithmetic hypotheses. The local
+hypothesis in Extension8192 starts at the 8,193rd prime after 10^16 and
+ends at the 35,272nd. Snapshot8192 certifies all earlier residues and the exact
+endpoint formula π(10000000000300547)=π(10^16)+8192. The congruences of all 35,272 primes have
 also been independently checked by a segmented sieve and deterministic
 primality tests outside Lean.
 
@@ -25,7 +25,7 @@ The second sums π(10^16/p) over primes 215443<p≤10^8 and requires residue 1.
 The kernel proves π(215443)=19244 and the reduction to those two residues.
 Run these commands from the A083677 directory.
 
-    python check-formal.py --project PATH_TO_OPEN_MATH_AGENTS --lean PATH_TO_LEAN Checkpoint
+    python check-formal.py --project PATH_TO_OPEN_MATH_AGENTS --lean PATH_TO_LEAN Extension8192
     python verify-universal.py
     python verify-meissel.py --primecount PATH_TO_PRIMECOUNT
 
