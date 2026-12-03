@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_{11}}
+\title{A modulus-11 obstruction to the prime concatenations in OEIS A083677}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+\begin{abstract}
+Farideh Firoozbakht asked whether the first $n$ primes can be made into a prime
+by inserting the same nonnegative decimal integer between successive primes,
+apart from two specified exceptions. We exhibit a list of 121 indices, at least
+one of which is outside both exceptions and gives a multiple of 11 for every
+separator. The certificate uses the tabulated prime counts at powers of ten and
+a sieve of an interval of length 692419.
+\end{abstract}
+
+Let $p_j$ be the $j$th prime. Write $F(n,k)$ for the decimal concatenation
+$p_1\,k\,p_2\,k\cdots k\,p_n$, with no leading zeros in any block.
+In particular, $k=0$ contributes one digit. In OEIS A083677, $a(n)$ is
+the least $k\ge0$ for which $F(n,k)$ is prime, or $-1$ if there is none.
+Firoozbakht conjectured that $-1<a(n)<np_n$ except when $n=3$, or when
+$n\equiv1\pmod3$ and $\sum_{i\le n}p_i\equiv0\pmod3$~\cite{oeis}.
+An earlier project reduction derived an affine formula for a fixed separator
+width and a modulus-13 obstruction for a class of widths~\cite{reduction}.
+
+\begin{theorem}
+Put $N=\pi(10^{16})=279238341033925$. For at least one offset $j$ in
+Table~\ref{tab:certificate}, $n=N+j$ satisfies $n\not\equiv1\pmod3$ and
+$11\mid F(n,k)$ for every $k\ge0$. In particular $a(n)=-1$ for some
+$279238341033927\le n\le279238341052781$ outside both stated exceptions.
+\end{theorem}
+
+\paragraph{The two affine functions.}
+Let $d$ be the number of decimal digits of $k$, and let $s=(-1)^d$.
+In $\F$, the equality $10=-1$ gives
+\[
+  F(n,k)= A_s(n)+B_s(n)k .
+\]
+Indeed the initial pair is $(2,0)$ for either value of $s$. If the next prime
+is $r$ with $\ell$ decimal digits and $t=(-1)^\ell$, concatenation gives
+$F(n+1,k)=(10^d F(n,k)+k)10^\ell+r$. Thus
+\[
+ (A_s,B_s)\longmapsto (ts A_s+r,\ t(sB_s+1)).
+\]
+For fixed $\ell$ the slope update is a translation or a reflection of $\F$.
+Its 22nd power is the identity. To obtain the slopes at $N$, let
+$P_0=0$, $P_h=\pi(10^h)$ for $1\le h\le16$, and apply the slope update
+$(P_h-P_{h-1}-\mathbf1_{h=1})\bmod22$ times at each width $h$.
+The subtraction at $h=1$ accounts for $p_1=2$ already being present.
+Using the prime counts in Table~\ref{tab:counts} gives
+\[
+    B_{+}(N)=0,\qquad B_{-}(N)=2.
+\]
+
+\paragraph{Covering the two unknown constants.}
+Let $r_j=p_{N+j}$ and put $(U_0,V_0)=(0,0)$. All primes used below have
+17 digits. Compute, in $\F$,
+\[
+    U_j=r_j-U_{j-1},\qquad V_j=r_j+V_{j-1}.
+\]
+If $(a,b)=(A_+(N),A_-(N))$, the new constants at $N+j$ are
+$((-1)^j a+U_j,b+V_j)$. The slopes there are zero simultaneously
+when $j\equiv2\pmod{22}$: the even-width slope alternates between $0$ and $-1$,
+and the odd-width slope is $2-j$.
+
+In Table~\ref{tab:certificate} the entry in row $a$ and column $b$
+is an even $j\equiv2\pmod{22}$ with $N+j\not\equiv1\pmod3$ and
+$(U_j,V_j)=(-a,-b)$. At the entry for the actual initial constants the two
+affine functions are therefore identically zero. Every concatenation here
+exceeds $11$, proving the theorem. The choice among the 121 indices depends
+on the initial constants; neither constant is needed for this existence proof.
+A083684 lists the indices for which no $0\le k<np_n$ gives a prime.
+Our index belongs to that sequence, differs from 3, and lies outside its
+proposed congruence family, disproving the conjecture in that entry as well~\cite{companion}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r r@{\qquad\qquad}r r}
+\toprule $h$ & $\pi(10^h)$ & $h$ & $\pi(10^h)$\\\midrule
+1&4&9&50847534\\
+2&25&10&455052511\\
+3&168&11&4118054813\\
+4&1229&12&37607912018\\
+5&9592&13&346065536839\\
+6&78498&14&3204941750802\\
+7&664579&15&29844570422669\\
+8&5761455&16&279238341033925\\
+\bottomrule
+\end{tabular}
+\caption{Exact prime counts used in the slope calculation~\cite{counts}.}
+\label{tab:counts}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{r|rrrrrrrrrrr}
+\toprule
+$a\backslash b$&0&1&2&3&4&5&6&7&8&9&10\\\midrule
+0&5854&1454&1388&508&7790&2774&3280&178&2906&640&442\\
+1&8164&13642&5876&1432&1168&3170&464&18130&4798&1916&574\\
+2&9418&706&1696&772&2576&1718&13180&904&1300&7262&6074\\
+3&2&2224&332&4292&596&926&1652&8846&1190&4600&14522\\
+4&2246&18856&11068&244&310&2686&3764&3214&4666&970&46\\
+5&7636&2620&3434&1762&8252&10430&4490&2422&1498&2818&1586\\
+6&5656&7900&3016&2158&5392&1564&3808&860&3104&3148&2048\\
+7&2356&112&13730&17008&134&3676&4358&2180&1960&6866&1894\\
+8&3962&3874&1036&398&2312&11222&3412&1850&200&1366&7174\\
+9&1234&3698&4556&266&794&68&12410&5524&5260&7196&5062\\
+10&2510&2378&838&4952&6382&376&2642&7042&4622&3610&13136\\
+\bottomrule
+\end{tabular}
+\caption{Offsets after $N$. Each entry certifies one possible residue pair.}
+\label{tab:certificate}
+\end{table}
+
+\paragraph{Reproducing the certificate.}
+Sieve the inclusive interval $[10^{16}+1,10000000000692419]$ by every prime
+through the integer square root of its upper endpoint. The remaining 18856
+integers, in increasing order, are exactly $r_1,\ldots,r_{18856}$. For each
+$j\equiv2\pmod{22}$ with $(N+j)\bmod3\ne1$, place $j$ in cell
+$(-U_j,-V_j)$ if that cell is empty. This produces Table~\ref{tab:certificate}.
+The accompanying \texttt{verify.py} implements this sieve with integer
+arithmetic. The second verifier, \texttt{verify-independent.js}, enumerates
+the primes by deterministic primality testing in this numerical range and
+tracks the eleven possible constants of each parity individually.
+We also recomputed the sixteen inputs in Table~\ref{tab:counts} with
+the Gourdon and Del\'eglise--Rivat algorithms in \texttt{primecount} 9.1.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} F. Firoozbakht, OEIS A083677 (2003).
+\url{https://oeis.org/A083677}
+\bibitem{companion} OEIS A083684. \url{https://oeis.org/A083684}
+\bibitem{counts} T. Oliveira e Silva, Tables of values of $\pi(x)$ and
+$\pi_2(x)$, table of $\pi(10^k)$. \url{https://sweet.ua.pt/tos/primes.html}.
+See also \url{https://oeis.org/A006880}.
+\bibitem{reduction} jgx0, Reduction for OEIS A083677.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/119725}
+\end{thebibliography}
+\end{document}

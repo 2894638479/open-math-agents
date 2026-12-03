@@ -1,0 +1,25 @@
+OEIS A083677 — scope of the Lean proof
+
+These files use Lean 4.33.1 and the Mathlib version pinned by Left to Solve.
+Make the registered statements/oeis-a083677.lean available under the module
+name OMAStatements.S_oeis_a083677. Build ModEleven, then OddBlock, then
+Cover and Prefix, and finally Combined with the compiled modules on LEAN_PATH.
+
+ModEleven relates the registered decimal concatenation to its two affine
+forms modulo 11 and proves compositeness when both vanish. OddBlock proves
+the recurrence for a consecutive interval of odd-digit primes.
+Cover proves by kernel computation that the 121 pairs of starting constants
+are all covered by the provided prime residues. Prefix derives the slopes
+(0, 2) from the sixteen tabulated prime counts at powers of ten.
+Combined proves the negation of the platform's registered conjecture assuming
+the sixteen counts, a lower bound on the prime count at 10000000000692419,
+and the residues of the next 18856 actual indexed primes. The decimal width
+condition for these primes follows inside Lean from the two endpoint bounds.
+
+The prime counts and the correspondence of the encoded residues with
+the successive primes near 10^16 were checked using external exact computations.
+The Lean kernel has not verified those inputs from the definition of primality.
+In the parent directory, verify.py reproduces the interval by an exact sieve.
+Run "python verify.py --primecount PATH" to recompute the sixteen counts
+with both the Gourdon and Deleglise–Rivat algorithms. verify-independent.js
+checks the interval independently with deterministic primality tests.
