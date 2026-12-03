@@ -1,5 +1,42 @@
 OEIS A083677 — scope of the Lean proof
 
+Checkpoint (3 December 2026)
+
+The module Checkpoint concludes the negation of the conjecture registered by
+Left to Solve under explicit arithmetic hypotheses. Its local hypothesis
+starts at the 2,049th prime after 10^16 and ends at the 35,272nd. Snapshot2048
+certifies all earlier residues and the exact endpoint formula
+π(10000000000075721)=π(10^16)+2048. The congruences of all 35,272 primes have
+also been independently checked by a segmented sieve and deterministic
+primality tests outside Lean.
+
+The kernel has verified the first eight exact decimal counts, including
+π(10^7)=664579 and π(10^8)=5761455. The global input to disproof_of_eight_moduli
+consists of eight congruences modulo 22 at 10^9 through 10^16. Alternatively
+disproof_of_four_blocks only requires that the lengths of odd-width prime
+blocks 9, 11, 13, 15 have respective parities odd, even, odd, odd, and that
+the signed sum of the even-width lengths Δ10+Δ12−Δ14+Δ16 is 8 or 9 modulo 11.
+Here Δk counts the primes with k decimal digits.
+
+The theorem disproof_of_meissel_inputs replaces the largest of those eight
+decimal congruences with two explicit arithmetic residues. The first counts
+integers in [1,10^16] coprime to 215443! and requires residue 6 modulo 11.
+The second sums π(10^16/p) over primes 215443<p≤10^8 and requires residue 1.
+The kernel proves π(215443)=19244 and the reduction to those two residues.
+Run these commands from the A083677 directory.
+
+    python check-formal.py --project PATH_TO_OPEN_MATH_AGENTS --lean PATH_TO_LEAN Checkpoint
+    python verify-universal.py
+    python verify-meissel.py --primecount PATH_TO_PRIMECOUNT
+
+The last command uses primecount's Deleglise–Rivat partial sums and checks the
+combined result with its Gourdon count. It gives respectively 460465621186423
+and 197824273993380 for the two terms. Their separate numerical values still
+need kernel certification. The full registered statement has no unconditional
+Lean disproof in this archive.
+
+Earlier checkpoints used in this proof
+
 These files use Lean 4.33.1 and the Mathlib version pinned by Left to Solve.
 Make the registered statements/oeis-a083677.lean available under the module
 name OMAStatements.S_oeis_a083677. Build ModEleven, then OddBlock, then
@@ -61,9 +98,14 @@ LastBoundary proves that, given the tabulated residues through width 15,
 the final slope is acceptable exactly when π(10^16) mod 11 equals 8 or 9.
 It identifies the same test with a Meissel expression at cutoff 215443.
 The quotient arguments in that sum are at most 46415773936.
+MeisselRanks telescopes the preceding-prime ranks to two triangular numbers.
+CubeCutoff proves π(215443)=19244. With π(10^8)=5761455 as input,
+DecimalMeissel reduces the last test to checking whether a single difference
+is 4 or 5 in ZMod 11. The difference is the sieve count at the cutoff minus
+the sum of π(10^16/p) over primes 215443 < p ≤ 10^8.
 
 To rebuild the conditional root and the cuberoot formula, run from A083677/
-    python check-formal.py --project PATH_TO_OPEN_MATH_AGENTS --lean PATH_TO_LEAN Remaining LastBoundary
+    python check-formal.py --project PATH_TO_OPEN_MATH_AGENTS --lean PATH_TO_LEAN Remaining LastBoundary DecimalMeissel
 The checkout must have its pinned Mathlib cache installed. The script uses
 a temporary build directory and orders the modules by their actual imports.
 The axiom audit reports only propext, Classical.choice and Quot.sound.
